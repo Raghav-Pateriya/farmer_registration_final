@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartProcure — Farmer Registration</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <main class="page">
+    <section class="register-card">
+
+      <div class="brand">
+        <div class="brand-info">
+          <div class="brand-mark" aria-hidden="true">
+            <img src="logo.png" alt="KisanProcure Logo">
+          </div>
+
+          <div>
+            <h1>KisanProcure</h1>
+            <p>Farmer Produce Procurement Portal</p>
+          </div>
+        </div>
+
+        <div class="language-wrap">
+          <button id="languageBtn" class="language-btn" type="button">
+            🌐 English <span>⌄</span>
+          </button>
+
+          <div id="languageMenu" class="language-menu">
+            <button type="button" data-lang="en">English</button>
+            <button type="button" data-lang="hi">हिन्दी</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="heading">
+        <h2>Register as a Farmer</h2>
+        <p>Enter your basic details, verify your mobile and Aadhaar.</p>
+      </div>
+
+      <form id="registerForm" novalidate>
+
+        <!-- 1 -->
+        <div class="section-title">
+          <span class="section-number">1</span>
+          <span>Personal Details</span>
+        </div>
+
+        <div class="field">
+          <label for="fullName">Full name <b>*</b></label>
+          <input id="fullName" type="text" placeholder="Enter your full name" autocomplete="name" required>
+        </div>
+
+        <div class="field">
+          <label for="mobile">Mobile number <b>*</b></label>
+          <div class="verify-row">
+            <input id="mobile" type="tel" inputmode="numeric" maxlength="10"
+              placeholder="Enter 10-digit mobile number" autocomplete="tel" required>
+            <button id="getMobileOtp" class="outline-btn" type="button">Get OTP</button>
+          </div>
+          <div id="mobileStatus" class="verify-status" aria-live="polite"></div>
+          <small>Demo OTP will be generated after you click Get OTP.</small>
+        </div>
+
+        <div class="field verification-field hidden" id="mobileOtpSection">
+          <label for="mobileOtp">Enter mobile OTP <b>*</b></label>
+          <div class="otp-row">
+            <input id="mobileOtp" type="text" inputmode="numeric" maxlength="6"
+              placeholder="Enter 6-digit OTP" autocomplete="one-time-code">
+            <button id="verifyMobileOtp" class="verify-btn" type="button">Verify</button>
+          </div>
+          <div id="mobileDemoOtp" class="demo-otp"></div>
+          <div id="mobileOtpStatus" class="otp-status" aria-live="polite"></div>
+        </div>
+
+        <!-- 2 -->
+        <div class="section-title address-title">
+          <span class="section-number">2</span>
+          <span>Identity Verification</span>
+        </div>
+
+        <div class="field">
+          <label for="aadhaar">Aadhaar number <b>*</b></label>
+          <div class="verify-row">
+            <input id="aadhaar" type="text" inputmode="numeric" maxlength="12"
+              placeholder="Enter 12-digit Aadhaar number" autocomplete="off" required>
+            <button id="getAadhaarOtp" class="outline-btn" type="button">Get OTP</button>
+          </div>
+          <div id="aadhaarStatus" class="verify-status" aria-live="polite"></div>
+          <small>For this demo, Aadhaar OTP is simulated and not actually sent.</small>
+        </div>
+
+        <div class="field verification-field hidden" id="aadhaarOtpSection">
+          <label for="aadhaarOtp">Enter Aadhaar OTP <b>*</b></label>
+          <div class="otp-row">
+            <input id="aadhaarOtp" type="text" inputmode="numeric" maxlength="6"
+              placeholder="Enter 6-digit OTP" autocomplete="one-time-code">
+            <button id="verifyAadhaarOtp" class="verify-btn" type="button">Verify</button>
+          </div>
+          <div id="aadhaarDemoOtp" class="demo-otp"></div>
+          <div id="aadhaarOtpStatus" class="otp-status" aria-live="polite"></div>
+        </div>
+
+        <!-- 3 -->
+        <div class="section-title address-title">
+          <span class="section-number">3</span>
+          <span>Address Details</span>
+        </div>
+
+        <div class="field">
+          <label for="addressLine">Address / House details <b>*</b></label>
+          <textarea id="addressLine" placeholder="House no., street, locality, landmark..." required></textarea>
+        </div>
+
+        <div class="grid">
+          <div class="field">
+            <label for="state">State <b>*</b></label>
+            <select id="state" required>
+              <option value="">Select state</option>
+              <option>Uttar Pradesh</option>
+              <option>Bihar</option>
+              <option>Madhya Pradesh</option>
+              <option>Rajasthan</option>
+              <option>Maharashtra</option>
+              <option>Jharkhand</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="district">District <b>*</b></label>
+            <select id="district" required disabled>
+              <option value="">Select district</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="tehsil">Tehsil <b>*</b></label>
+            <select id="tehsil" required disabled>
+              <option value="">Select tehsil</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="village">Village / Town <b>*</b></label>
+            <input id="village" type="text" placeholder="Enter village / town" required>
+          </div>
+
+          <div class="field full">
+            <label for="pincode">PIN code <b>*</b></label>
+            <input id="pincode" type="text" inputmode="numeric" maxlength="6"
+              placeholder="Enter 6-digit PIN code" required>
+          </div>
+        </div>
+
+        <!-- 4 -->
+        <div class="section-title address-title">
+          <span class="section-number">4</span>
+          <span>Security Check</span>
+        </div>
+
+        <div class="captcha-box">
+          <div class="captcha-question">
+            <strong id="captchaText">-- + -- = ?</strong>
+            <button id="refreshCaptcha" type="button" title="Refresh CAPTCHA">↻</button>
+          </div>
+
+          <input id="captchaInput" type="text" inputmode="numeric" maxlength="2"
+            placeholder="Enter CAPTCHA" required>
+          <small id="captchaStatus" aria-live="polite"></small>
+        </div>
+
+        <label class="check">
+          <input type="checkbox" id="consent" required>
+          <span>I confirm that the information provided is correct and agree to the platform's Terms &amp; Privacy
+            Policy.</span>
+        </label>
+
+        <button class="submit" type="submit">
+          Create Farmer Account <span>→</span>
+        </button>
+      </form>
+
+      <div id="message" class="message" role="alert" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <script src="script.js" defer></script>
+</body>
+
+</html>
